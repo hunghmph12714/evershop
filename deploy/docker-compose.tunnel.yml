@@ -1,0 +1,35 @@
+# Cloudflare Tunnel in front of the production stack: publishes the store on
+# the internet without opening ports or needing a static IP. Use together with
+# docker-compose.prod.yml and pick ONE profile:
+#
+#   --profile quick   random *.trycloudflare.com URL, changes on every restart.
+#                     No Cloudflare account needed. Demos only.
+#   --profile named   your own domain. Needs TUNNEL_TOKEN in .env.production
+#                     (Cloudflare dashboard > Zero Trust > Networks > Tunnels);
+#                     the tunnel's public hostname must point to http://app:3000.
+#
+#   docker compose -f docker-compose.prod.yml -f docker-compose.tunnel.yml \
+#     --env-file .env.production --profile quick up -d
+#
+# The cloudflared image is distroless (no shell), hence two services.
+
+services:
+  tunnel-quick:
+    image: cloudflare/cloudflared:latest
+    profiles: ['quick']
+    restart: unless-stopped
+    depends_on:
+      - app
+    command: tunnel --no-autoupdate --url http://app:3000
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    profiles: ['named']
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      # Interpolated even when the profile is off, so no `:?` guard here;
+      # cloudflared itself refuses to start without a token.
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    command: tunnel --no-autoupdate run

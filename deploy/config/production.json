@@ -1,0 +1,7 @@
+{
+  "system": {
+    "session": {
+      "maxAge": 86400000
+    }
+  }
+}
