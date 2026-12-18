@@ -20,6 +20,8 @@
 <img alt="EverShop" width="950" src="https://raw.githubusercontent.com/evershopcommerce/evershop/dev/.github/images/banner.png"/>
 </p>
 
+> **Bản Việt hóa:** hướng dẫn build, dữ liệu mẫu tiếng Việt và triển khai cho repo này nằm ở [BUILD.md](BUILD.md) và [deploy/README.md](deploy/README.md).
+
 ## Introduction
 
 EverShop is a modern, TypeScript-first eCommerce platform built with GraphQL and React. Designed for developers, it offers essential commerce features in a modular, fully customizable architecture—perfect for building tailored shopping experiences with confidence and speed.
