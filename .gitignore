@@ -29,7 +29,8 @@ test-results
 playwright-report
 playwright/.cache
 /blob-report
-/config
+/config/*
+!/config/default.json
 /packages/evershop/config
 .prettierignore
 .prettierrc
@@ -59,3 +60,10 @@ asset-library
 /deploy/transfer
 /deploy/data
 /deploy/backups
+deploy/scripts/oci-retry-create.log
+
+# Trà Kể brand colours (storefront extension)
+!/extensions/
+/extensions/*
+!/extensions/trake/
+!/extensions/trake/dist/

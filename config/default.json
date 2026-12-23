@@ -1,0 +1,7 @@
+{
+  "system": {
+    "extensions": [
+      { "name": "trake", "resolve": "extensions/trake", "enabled": true }
+    ]
+  }
+}
